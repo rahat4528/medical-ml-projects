@@ -101,7 +101,7 @@ class ResNet1DECG(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """Return raw multi-label logits of shape [B, num_classes] (no softmax)."""
+        """Return raw multi-label logits of shape [B, num_classes]."""
         feat = self.stem(x)
         feat = self.stages(feat)
         avg_pool = feat.mean(dim=-1)
