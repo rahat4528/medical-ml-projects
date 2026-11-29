@@ -1,0 +1,28 @@
+seed: 42
+data:
+  data_dir: /kaggle/input/ptb-xl-dataset
+  sampling_rate: 100
+  task: diag_plus_rhythm
+  min_train_positives: 50
+  num_workers: 2
+
+model:
+  in_channels: 12
+  base_channels: 64
+  blocks_per_stage: [2, 2, 2, 2]
+  kernel_size: 9
+  dropout: 0.2
+
+training:
+  epochs: 30
+  batch_size: 64
+  max_lr: 1.0e-3
+  weight_decay: 1.0e-4
+  use_pos_weight: true
+  early_stopping_patience: 7
+  amp: true
+
+output:
+  results_dir: results
+  checkpoint_path: results/best_resnet1d.pt
+  log_csv: results/train_log.csv
