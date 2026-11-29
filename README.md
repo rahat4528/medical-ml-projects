@@ -48,6 +48,10 @@ cd ../histolens-xai && pip install -r requirements.txt && pytest && python train
    python histolens-xai/train_histolens.py --data-dir /kaggle/input/patchcamelyon --backbone resnet50 --output-dir /kaggle/working/histolens_results
    ```
 
+## Audit Report
+
+See [docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md) for the full feature-by-feature QA audit and manual Kaggle verification checklist.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
