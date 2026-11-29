@@ -1,0 +1,33 @@
+seed: 42
+data:
+  data_dir: /kaggle/input/lgg-mri-segmentation/kaggle_3m
+  image_size: 256
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  num_workers: 2
+
+model:
+  in_channels: 3
+  out_channels: 1
+  base_channels: 32
+
+training:
+  epochs: 40
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  loss: dice
+  early_stopping_patience: 8
+  amp: true
+
+evaluation:
+  threshold_grid: [0.3, 0.4, 0.5, 0.6, 0.7]
+  empty_slice_perfect_score: 1.0
+
+output:
+  results_dir: results
+  splits_path: results/splits.json
+  checkpoint_path: results/best_unet.pt
+  log_csv: results/train_log.csv
+  overlays_dir: results/overlays
