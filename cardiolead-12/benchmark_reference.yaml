@@ -1,0 +1,19 @@
+# PTB-XL Benchmark Reference Numbers (Strodthoff et al., IEEE JBHI 2021)
+# verify before publishing: populate verified numbers from the published paper.
+tasks:
+  superdiagnostic:
+    reference_macro_auroc: null
+    source: "Strodthoff et al., IEEE JBHI 2021 (PTB-XL benchmark, fold 10)"
+    verify: true
+  subdiagnostic:
+    reference_macro_auroc: null
+    source: "Strodthoff et al., IEEE JBHI 2021 (PTB-XL benchmark, fold 10)"
+    verify: true
+  rhythm:
+    reference_macro_auroc: null
+    source: "Strodthoff et al., IEEE JBHI 2021 (PTB-XL benchmark, fold 10)"
+    verify: true
+  all:
+    reference_macro_auroc: null
+    source: "Strodthoff et al., IEEE JBHI 2021 (PTB-XL benchmark, fold 10)"
+    verify: true
