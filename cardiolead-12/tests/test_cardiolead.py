@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -96,4 +97,30 @@ def test_benchmark_table_and_smoke_cli(tmp_path: Path) -> None:
         check=True,
     )
     assert (out_dir / "smoke_metrics.json").exists()
+    assert "macro_auroc" in res.stdout
+
+
+def test_500hz_sampling_and_task_override(tmp_path: Path) -> None:
+    out_dir = tmp_path / "smoke_500"
+    res = subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_DIR / "train_multilabel_ecg.py"),
+            "--smoke-test",
+            "--sampling-rate",
+            "500",
+            "--task",
+            "rhythm",
+            "--epochs",
+            "1",
+            "--output-dir",
+            str(out_dir),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads((out_dir / "smoke_metrics.json").read_text(encoding="utf-8"))
+    assert data["sampling_rate"] == 500
+    assert data["task"] == "rhythm"
     assert "macro_auroc" in res.stdout
