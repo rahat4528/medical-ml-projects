@@ -85,3 +85,26 @@ def test_smoke_cli_and_audit_outputs(tmp_path: Path) -> None:
     df = pd.read_csv(audit_dir / "center_energy_share.csv")
     assert (df["mean_center_32x32_energy_share"] >= 0.0).all()
     assert (df["mean_center_32x32_energy_share"] <= 1.0).all()
+
+
+def test_densenet121_7x7_and_val_threshold() -> None:
+    from train_histolens import choose_operating_threshold, compute_clinical_metrics
+
+    model = HistolensClassifier(backbone="densenet121", pretrained=False)
+    target_layer = model.get_target_layer()
+    captured = {}
+
+    def _hook(_m, _i, out):
+        captured["shape"] = tuple(out.shape)
+
+    h = target_layer.register_forward_hook(_hook)
+    _ = model(torch.randn(1, 3, 224, 224))
+    h.remove()
+    assert captured["shape"][-2:] == (7, 7)
+
+    y_true = np.array([0, 0, 0, 1, 1, 1])
+    y_prob = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
+    thr = choose_operating_threshold(y_true, y_prob)
+    m = compute_clinical_metrics(y_true, y_prob, thr)
+    assert m["auroc"] == 1.0
+    assert m["false_negatives"] == 0 and m["false_positives"] == 0
