@@ -1,0 +1,35 @@
+seed: 42
+data:
+  data_dir: null
+  subjects: 20
+  channels: ["EEG Fpz-Cz", "EEG Pz-Oz"]
+  sfreq: 100.0
+  l_freq: 0.5
+  h_freq: 30.0
+  epoch_sec: 30.0
+  max_wake_minutes: 30.0
+  five_class: false
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  cache_dir: results/cache
+
+model:
+  embed_dim: 64
+  lstm_hidden: 64
+  lstm_layers: 2
+  seq_len: 20
+  dropout: 0.3
+
+training:
+  cnn_pretrain_epochs: 5
+  seq_epochs: 15
+  batch_size: 16
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  amp: true
+
+output:
+  results_dir: results
+  splits_path: results/splits.json
+  hypnograms_dir: results/hypnograms
