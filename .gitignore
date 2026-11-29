@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datasets and large medical files
+data/
+raw_data/
+*.tif
+*.tiff
+*.edf
+*.hea
+*.dat
+*.png
+*.jpg
+*.jpeg
+*.npz
+*.npy
+*.csv
+!**/scp_statements.csv
+Master Prompt*.pdf
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.safetensors
+*.onnx
+
+# Outputs, logs, and caches
+outputs/
+logs/
+wandb/
+.ipynb_checkpoints/
+**/results/*
+!**/results/.gitkeep
+!**/results/leaderboard.md
