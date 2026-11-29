@@ -97,3 +97,29 @@ def test_smoke_cli_and_outputs(tmp_path: Path) -> None:
     assert (out_dir / "hypnograms" / "best_hypnogram.png").exists()
     assert (out_dir / "hypnograms" / "median_hypnogram.png").exists()
     assert (out_dir / "hypnograms" / "worst_hypnogram.png").exists()
+
+
+def test_five_class_flag_and_class_weights(tmp_path: Path) -> None:
+    import json
+    from train_sleep_model import compute_class_weights
+
+    w = compute_class_weights(np.array([0, 1, 1, 1, 2, 3]), num_classes=4)
+    assert w[1] < w[0]
+
+    out_dir = tmp_path / "smoke_5cls"
+    subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_DIR / "train_sleep_model.py"),
+            "--smoke-test",
+            "--five-class",
+            "--output-dir",
+            str(out_dir),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads((out_dir / "smoke_metrics.json").read_text(encoding="utf-8"))
+    assert data["five_class"] is True
+    assert len(data["cnn_lstm"]["per_stage_f1"]) == 5
