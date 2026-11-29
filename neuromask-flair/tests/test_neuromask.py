@@ -169,3 +169,26 @@ def test_notebook_valid_json_and_smoke_cli(tmp_path: Path) -> None:
     assert (out_dir / "smoke_metrics.json").exists()
     assert (out_dir / "overlays" / "best_overlay.png").exists()
     assert "all_slices_dice" in res.stdout
+
+
+def test_cli_overrides_and_dice_bce_ablation(tmp_path: Path) -> None:
+    out_dir = tmp_path / "ablation_out"
+    res = subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_DIR / "train_unet.py"),
+            "--smoke-test",
+            "--loss",
+            "dice_bce",
+            "--epochs",
+            "1",
+            "--base-channels",
+            "4",
+            "--output-dir",
+            str(out_dir),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "all_slices_dice" in res.stdout
