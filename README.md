@@ -6,13 +6,28 @@ A monorepo of five self-contained, leakage-proof medical machine learning projec
 
 ## Projects Overview
 
-| Project | Domain | Task | Core Architecture | Dataset | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| [`neuromask-flair/`](neuromask-flair/) | Neuro-oncology MRI | Brain FLAIR abnormality segmentation | 2D U-Net + Soft Dice Loss | Kaggle LGG MRI (`mateuszbuda`) | Ready (Results: not run yet) |
-| [`cardiolead-12/`](cardiolead-12/) | Cardiology ECG | 12-lead ECG multi-label classification | 1D ResNet + `BCEWithLogitsLoss` | PhysioNet PTB-XL | Ready (Results: not run yet) |
-| [`opticgrade-dr/`](opticgrade-dr/) | Ophthalmology | Diabetic retinopathy 5-grade ordinal grading | EfficientNet-B3 + Two-Stage Transfer | Kaggle APTOS 2019 | Ready (Results: not run yet) |
-| [`somnowave-seq/`](somnowave-seq/) | Sleep Medicine | Full-night EEG sleep staging | MNE + STFT + CNN-BiLSTM | PhysioNet Sleep-EDF Expanded | Ready (Results: not run yet) |
-| [`histolens-xai/`](histolens-xai/) | Digital Pathology | Lymph node metastasis detection & XAI | ResNet-50 / DenseNet-121 + Grad-CAM | PatchCamelyon (PCam) | Ready (Results: not run yet) |
+### 1. [`neuromask-flair/`](neuromask-flair/) — Brain MRI Abnormality Segmentation
+Segments LGG brain tumor FLAIR abnormalities slice-by-slice using a 2D U-Net and Soft Dice Loss with patient-level 70/15/15 splits, train-only z-score normalization, validation threshold tuning, and contour overlays.
+
+### 2. [`cardiolead-12/`](cardiolead-12/) — 12-Lead ECG Multi-Label Classification
+Classifies 12-lead ECG recordings from PhysioNet PTB-XL using a 4-stage 1D ResNet with independent sigmoids (`BCEWithLogitsLoss`), official `strat_fold` splits, per-lead train standardization, and MI vs rhythm AUROC analysis.
+
+### 3. [`opticgrade-dr/`](opticgrade-dr/) — Diabetic Retinopathy 5-Grade Ordinal Grading
+Grades retinal fundus images (0–4) on APTOS 2019 using pretrained `timm` EfficientNet-B3, black-border cropping, optional Ben Graham enhancement, two-stage transfer learning, and Nelder-Mead QWK threshold calibration.
+
+### 4. [`somnowave-seq/`](somnowave-seq/) — Full-Night EEG Sleep Staging
+Stages full-night Sleep-EDF polysomnography (Awake, Light, Deep, REM) using MNE-Python 30s epoching, STFT spectrograms + band powers, subject-level splits, and two-step CNN + BiLSTM sequence training.
+
+### 5. [`histolens-xai/`](histolens-xai/) — Lymph Node Metastasis Detection & Grad-CAM XAI
+Detects tumor tissue in PatchCamelyon 96×96 histopathology patches using lazy HDF5 loading, ResNet-50 / DenseNet-121 two-stage fine-tuning, from-scratch Grad-CAM hooks, and center 32×32 energy audit grids.
+
+| # | Project | Domain | Core Architecture | Dataset | Status |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | [`neuromask-flair/`](neuromask-flair/) | Neuro-oncology MRI | 2D U-Net + Soft Dice Loss | Kaggle LGG MRI (`mateuszbuda`) | Ready (Results: not run yet) |
+| 2 | [`cardiolead-12/`](cardiolead-12/) | Cardiology ECG | 1D ResNet + `BCEWithLogitsLoss` | PhysioNet PTB-XL | Ready (Results: not run yet) |
+| 3 | [`opticgrade-dr/`](opticgrade-dr/) | Ophthalmology | EfficientNet-B3 + Two-Stage Transfer | Kaggle APTOS 2019 | Ready (Results: not run yet) |
+| 4 | [`somnowave-seq/`](somnowave-seq/) | Sleep Medicine | MNE + STFT + CNN-BiLSTM | PhysioNet Sleep-EDF Expanded | Ready (Results: not run yet) |
+| 5 | [`histolens-xai/`](histolens-xai/) | Digital Pathology | ResNet-50 / DenseNet-121 + Grad-CAM | PatchCamelyon (PCam) | Ready (Results: not run yet) |
 
 ## Setup & Smoke Tests (CPU)
 
