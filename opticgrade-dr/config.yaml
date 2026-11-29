@@ -1,0 +1,35 @@
+seed: 42
+data:
+  data_dir: /kaggle/input/aptos2019-blindness-detection
+  image_size: 300
+  ben_graham: true
+  ben_graham_sigma: 10.0
+  n_splits: 5
+  fold: 0
+  num_workers: 2
+
+model:
+  backbone: efficientnet_b3
+  pretrained: true
+  local_weights_path: null
+  head: cumulative
+  dropout: 0.3
+
+training:
+  stage_a_epochs: 3
+  stage_a_lr: 1.0e-3
+  stage_b_epochs: 15
+  stage_b_backbone_lr: 1.0e-4
+  stage_b_head_lr: 3.0e-4
+  batch_size: 16
+  weight_decay: 1.0e-4
+  use_class_balanced_sampler: true
+  amp: true
+
+output:
+  results_dir: results
+  checkpoint_path: results/best_efficientnet.pt
+  thresholds_path: results/thresholds.json
+  oof_path: results/oof_predictions.csv
+  submission_path: results/submission.csv
+  leaderboard_path: results/leaderboard.md
