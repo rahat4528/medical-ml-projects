@@ -125,3 +125,26 @@ def test_smoke_cli_and_submission(tmp_path: Path) -> None:
     assert sub["diagnosis"].isin([0, 1, 2, 3, 4]).all()
     assert (out_dir / "oof_predictions.csv").exists()
     assert (out_dir / "thresholds.json").exists()
+
+
+def test_regression_head_and_fold_override(tmp_path: Path) -> None:
+    out_dir = tmp_path / "smoke_reg"
+    subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_DIR / "transfer_learning_trainer.py"),
+            "--smoke-test",
+            "--head",
+            "regression",
+            "--fold",
+            "1",
+            "--output-dir",
+            str(out_dir),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads((out_dir / "smoke_metrics.json").read_text(encoding="utf-8"))
+    assert data["head"] == "regression"
+    assert data["fold"] == 1
