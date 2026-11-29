@@ -221,6 +221,9 @@ def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
         out_file.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
         return metrics
     finally:
+        for ds in (locals().get("tr_ds"), locals().get("va_ds"), locals().get("te_ds")):
+            if ds is not None and hasattr(ds, "close"):
+                ds.close()
         if temp_dir is not None:
             temp_dir.cleanup()
 

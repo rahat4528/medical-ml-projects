@@ -83,11 +83,17 @@ class LazyPCamH5Dataset(Dataset):
             "label": torch.tensor(label, dtype=torch.float32),
         }
 
-    def __del__(self) -> None:
+    def close(self) -> None:
+        """Close open HDF5 file handles."""
         if getattr(self, "_x_file", None) is not None:
             self._x_file.close()
+            self._x_file = None
         if getattr(self, "_y_file", None) is not None:
             self._y_file.close()
+            self._y_file = None
+
+    def __del__(self) -> None:
+        self.close()
 
 
 class KaggleHistopathDataset(Dataset):
