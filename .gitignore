@@ -30,6 +30,8 @@ raw_data/
 *.csv
 !**/scp_statements.csv
 Master Prompt*.pdf
+Audit Prompt*.pdf
+*.mp4
 
 # Model weights and checkpoints
 *.pt
